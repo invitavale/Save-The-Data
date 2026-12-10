@@ -124,6 +124,22 @@ section{position:relative;z-index:2}
 .teaser p{font-size:22px;line-height:1.55;font-style:italic;color:var(--plata);max-width:400px;margin:0 auto 18px}
 .teaser .ask{display:block;margin:26px auto 0!important;font-family:'Great Vibes',cursive;font-style:normal;font-size:40px;line-height:1.3}
 
+.teaser .w{display:inline-block;white-space:nowrap}
+.teaser .ch{display:inline-block;opacity:0;transform:translateY(8px) scale(.6);filter:blur(5px)}
+.teaser .ch.on{animation:magic .9s ease-out forwards}
+.teaser .ask .ch{filter:none}
+.teaser .ask .ch.on{animation:magic2 .7s ease-out forwards}
+@keyframes magic{0%{opacity:0;transform:translateY(8px) scale(.6);filter:blur(5px);text-shadow:0 0 18px #ffd89a}
+  40%{opacity:1;transform:none;filter:blur(0);text-shadow:0 0 14px #ffd89a,0 0 4px #fff}
+  100%{opacity:1;transform:none;filter:none;text-shadow:0 1px 3px rgba(15,4,30,.85),0 0 14px rgba(15,4,30,.6)}}
+@keyframes magic2{from{opacity:0;transform:translateY(10px) scale(.5)}to{opacity:1;transform:none}}
+.spark{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;pointer-events:none;z-index:3;opacity:0;transition:left .08s linear,top .08s linear,opacity .4s;
+  background:radial-gradient(circle,#fff 0 18%,#ffd89a 30%,transparent 70%);border-radius:50%;box-shadow:0 0 14px 5px rgba(255,210,140,.75)}
+.spark.on{opacity:1}
+.spark::before,.spark::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:2px;margin:-1px 0 0 -13px;background:linear-gradient(90deg,transparent,#fff,transparent);animation:twk .6s linear infinite}
+.spark::after{transform:rotate(90deg)}
+@keyframes twk{50%{opacity:.3;transform:scale(.6) rotate(45deg)}}
+
 /* ===== Fecha ===== */
 .when{padding:70px 22px 40px;text-align:center}
 .card{position:relative;margin:30px auto 0;max-width:420px;padding:38px 22px 34px;border-radius:22px;
@@ -257,8 +273,9 @@ footer .brand{margin-top:38px;font-size:12px;letter-spacing:.15em;color:var(--pl
   <div class="sep rv" aria-hidden="true"><img src="img/sol-plata.webp" alt=""></div>
 
   <!-- Texto de apertura -->
-  <section class="teaser">
-    <div class="rv">
+  <section class="teaser" id="teaser">
+    <span class="spark" id="spark" aria-hidden="true"></span>
+    <div>
       <p>Hay sueños que esperan el momento perfecto para brillar… Historias que merecen una noche extraordinaria y luces que anuncian momentos inolvidables.</p>
       <p>Muy pronto, el cielo se iluminará para celebrar una magia única.</p>
       <p class="ask silver">¿Estás listo para descubrirla? ✨</p>
@@ -449,6 +466,45 @@ footer .brand{margin-top:38px;font-size:12px;letter-spacing:.15em;color:var(--pl
   buildStack();
   stk.addEventListener('click', nextFoto);
   stk.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); nextFoto(); } });
+
+  /* Texto que se escribe mágicamente */
+  (function(){
+    var box = document.getElementById('teaser'), spark = document.getElementById('spark');
+    var ps = box.querySelectorAll('p');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var all = [];
+    ps.forEach(function(p){
+      var txt = p.textContent; p.setAttribute('aria-label', txt); p.textContent = '';
+      var list = [];
+      txt.split(' ').forEach(function(word, wi){
+        if (wi) p.appendChild(document.createTextNode(' '));
+        var w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+        Array.from(word).forEach(function(c){ var ch = document.createElement('span'); ch.className = 'ch'; ch.textContent = c; w.appendChild(ch); list.push(ch); });
+        p.appendChild(w);
+      });
+      all.push(list);
+    });
+    var started = false;
+    function moveSpark(ch){
+      var b = box.getBoundingClientRect(), r = ch.getBoundingClientRect();
+      spark.style.left = (r.right - b.left + 4) + 'px'; spark.style.top = (r.top - b.top + r.height * .55) + 'px';
+    }
+    function run(){
+      var pi = 0, ci = 0;
+      spark.classList.add('on');
+      (function step(){
+        var list = all[pi];
+        if (!list) { spark.classList.remove('on'); return; }
+        var ch = list[ci]; ch.classList.add('on'); moveSpark(ch); ci++;
+        if (ci >= list.length) { pi++; ci = 0; setTimeout(step, 550); }
+        else setTimeout(step, /[.,…?]/.test(ch.textContent) ? 220 : 32);
+      })();
+    }
+    var tio = new IntersectionObserver(function(es){
+      if (!started && es[0].isIntersecting) { started = true; tio.disconnect(); setTimeout(run, 300); }
+    }, { threshold: .35 });
+    tio.observe(box);
+  })();
 
   /* Aparición al hacer scroll */
   var rv = document.querySelectorAll('.rv');
