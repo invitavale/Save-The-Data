@@ -129,16 +129,10 @@ section{position:relative;z-index:2}
 .teaser .ch.on{animation:magic .9s ease-out forwards}
 .teaser .ask .ch{filter:none}
 .teaser .ask .ch.on{animation:magic2 .7s ease-out forwards}
-@keyframes magic{0%{opacity:0;transform:translateY(8px) scale(.6);filter:blur(5px);text-shadow:0 0 18px #ffd89a}
-  40%{opacity:1;transform:none;filter:blur(0);text-shadow:0 0 14px #ffd89a,0 0 4px #fff}
+@keyframes magic{0%{opacity:0;transform:translateY(8px) scale(.6);filter:blur(5px);text-shadow:0 0 10px rgba(255,255,255,.5)}
+  40%{opacity:1;transform:none;filter:blur(0);text-shadow:0 0 8px rgba(230,215,255,.6)}
   100%{opacity:1;transform:none;filter:none;text-shadow:0 1px 3px rgba(15,4,30,.85),0 0 14px rgba(15,4,30,.6)}}
 @keyframes magic2{from{opacity:0;transform:translateY(10px) scale(.5)}to{opacity:1;transform:none}}
-.spark{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;pointer-events:none;z-index:3;opacity:0;transition:left .08s linear,top .08s linear,opacity .4s;
-  background:radial-gradient(circle,#fff 0 18%,#ffd89a 30%,transparent 70%);border-radius:50%;box-shadow:0 0 14px 5px rgba(255,210,140,.75)}
-.spark.on{opacity:1}
-.spark::before,.spark::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:2px;margin:-1px 0 0 -13px;background:linear-gradient(90deg,transparent,#fff,transparent);animation:twk .6s linear infinite}
-.spark::after{transform:rotate(90deg)}
-@keyframes twk{50%{opacity:.3;transform:scale(.6) rotate(45deg)}}
 
 /* ===== Fecha ===== */
 .when{padding:70px 22px 40px;text-align:center}
@@ -274,7 +268,6 @@ footer .brand{margin-top:38px;font-size:12px;letter-spacing:.15em;color:var(--pl
 
   <!-- Texto de apertura -->
   <section class="teaser" id="teaser">
-    <span class="spark" id="spark" aria-hidden="true"></span>
     <div>
       <p>Hay sueños que esperan el momento perfecto para brillar… Historias que merecen una noche extraordinaria y luces que anuncian momentos inolvidables.</p>
       <p>Muy pronto, el cielo se iluminará para celebrar una magia única.</p>
@@ -469,7 +462,7 @@ footer .brand{margin-top:38px;font-size:12px;letter-spacing:.15em;color:var(--pl
 
   /* Texto que se escribe mágicamente */
   (function(){
-    var box = document.getElementById('teaser'), spark = document.getElementById('spark');
+    var box = document.getElementById('teaser');
     var ps = box.querySelectorAll('p');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var all = [];
@@ -485,17 +478,12 @@ footer .brand{margin-top:38px;font-size:12px;letter-spacing:.15em;color:var(--pl
       all.push(list);
     });
     var started = false;
-    function moveSpark(ch){
-      var b = box.getBoundingClientRect(), r = ch.getBoundingClientRect();
-      spark.style.left = (r.right - b.left + 4) + 'px'; spark.style.top = (r.top - b.top + r.height * .55) + 'px';
-    }
     function run(){
       var pi = 0, ci = 0;
-      spark.classList.add('on');
       (function step(){
         var list = all[pi];
-        if (!list) { spark.classList.remove('on'); return; }
-        var ch = list[ci]; ch.classList.add('on'); moveSpark(ch); ci++;
+        if (!list) return;
+        var ch = list[ci]; ch.classList.add('on'); ci++;
         if (ci >= list.length) { pi++; ci = 0; setTimeout(step, 550); }
         else setTimeout(step, /[.,…?]/.test(ch.textContent) ? 220 : 32);
       })();
