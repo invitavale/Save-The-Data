@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- CAMBIAR: nombre y fecha -->
+<title>Save the Date · Mis XV Años · Isabella</title>
+<meta name="claude:search" content="Save the date digital para unos XV años con temática de linternas flotantes. Fondo negro con un sol plateado, linternas que suben por la pantalla, cuenta regresiva, calendario y botón para agendar. Invitación web tipo reserva la fecha.">
+<meta name="theme-color" content="#1a0f2c">
+<meta name="description" content="Reserva la fecha · Mis XV Años · Sábado 20 de marzo de 2027">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://invitavale.com/XV-Save-the-Date/">
+<meta property="og:title" content="Save the Date · Mis XV Años · Isabella">
+<meta property="og:description" content="Reserva la fecha · Sábado 20 de marzo de 2027">
+<meta property="og:image" content="https://invitavale.com/XV-Save-the-Date/img/og-portada.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/sol-plata.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --negro:#050507; --noche:#0c0c12; --plata:#f1eff6; --plata-2:#e2ddec; --plata-3:#c4bdd4;
+  --brillo:#ffffff; --luz:#ffcf86;
+  --metal:linear-gradient(100deg,#c9ccd3 0%,#ffffff 22%,#dcdee3 40%,#ffffff 52%,#c6c9d0 68%,#f4f5f7 84%,#c9ccd3 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--negro);color:var(--plata);-webkit-text-size-adjust:100%}
+body{background:
+  radial-gradient(60% 38% at 15% 8%,rgba(150,95,210,.55),transparent 70%),
+  radial-gradient(55% 34% at 90% 38%,rgba(190,120,220,.32),transparent 72%),
+  radial-gradient(70% 42% at 20% 78%,rgba(110,60,170,.5),transparent 70%),
+  radial-gradient(50% 30% at 85% 95%,rgba(170,105,215,.35),transparent 72%),
+  linear-gradient(180deg,#24143a 0%,#1a0f2c 45%,#120a20 100%) fixed;
+  background-color:#140b22}
+html{background:#140b22}
+body{font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden;min-height:100vh}
+p:not(.silver),.k,.k2,.std,.surname,.day,.mo,.dt,.brand{text-shadow:0 1px 3px rgba(15,4,30,.85),0 0 14px rgba(15,4,30,.6)}
+body.locked{overflow:hidden;height:100vh}
+.wrap{position:relative;max-width:520px;margin:0 auto;overflow:hidden;
+  z-index:2}
+
+/* Texto plateado */
+.silver{display:inline-block;padding:.12em .28em .18em;margin:-.12em -.28em -.18em;background:var(--metal);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+
+/* Estrellas */
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.2;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.9;transform:scale(1.4)}}
+
+/* ===== Linternas flotando (suben por toda la página) ===== */
+.sky{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.sky span{position:absolute;bottom:-160px;left:var(--x);width:var(--w);opacity:0;
+  animation:rise var(--d) linear infinite;animation-delay:var(--dl);will-change:transform,opacity}
+.sky span img{width:100%;display:block;animation:sway calc(var(--d)/4) ease-in-out infinite alternate;
+  filter:saturate(.8) drop-shadow(0 0 calc(var(--w)*.35) rgba(255,190,110,.75))}
+.sky span.far img{filter:saturate(.7) blur(1.2px) drop-shadow(0 0 10px rgba(255,190,110,.6))}
+@keyframes rise{0%{transform:translateY(0);opacity:0}8%{opacity:var(--o)}85%{opacity:var(--o)}100%{transform:translateY(-130vh);opacity:0}}
+@keyframes sway{from{transform:translateX(-14px) rotate(-4deg)}to{transform:translateX(14px) rotate(4deg)}}
+body.locked .sky{opacity:0}
+.sky{transition:opacity 2s}
+
+/* ===== Intro ===== */
+.intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(60% 45% at 50% 42%,#4a2a72 0%,#25143c 45%,#0e0718 100%);cursor:pointer;text-align:center;padding:24px;
+  transition:opacity 1.4s ease, visibility 1.4s}
+.intro.out{opacity:0;visibility:hidden}
+.intro .sun{width:min(62vw,280px);animation:spin 60s linear infinite;filter:drop-shadow(0 0 22px rgba(255,255,255,.28))}
+.intro .sun-wrap{position:relative;animation:pulse 3.2s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{filter:brightness(1.18)}}
+.intro .k{font-family:Cinzel,serif;font-weight:600;letter-spacing:.42em;font-size:13px;margin-top:34px;color:var(--plata-2)}
+.intro h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:64px;line-height:1.1;margin-top:6px}
+.intro .tap{margin-top:26px;font-family:Cinzel,serif;font-size:11px;letter-spacing:.3em;color:var(--plata);
+  border:1px solid rgba(217,219,224,.45);padding:11px 22px;border-radius:40px;animation:blink 2.2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.45}}
+/* linterna que sube al tocar */
+.launch{position:fixed;left:50%;bottom:-200px;width:120px;margin-left:-60px;z-index:60;pointer-events:none;opacity:0}
+.launch img{width:100%;filter:drop-shadow(0 0 40px rgba(255,190,110,.9))}
+.launch.go{animation:launch 3.4s cubic-bezier(.35,.1,.3,1) forwards}
+@keyframes launch{0%{opacity:0;transform:translateY(0) scale(.7)}15%{opacity:1}100%{opacity:0;transform:translateY(-125vh) scale(1.1)}}
+
+/* ===== Portada ===== */
+section{position:relative;z-index:2}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 22px 90px}
+.hero .std{font-family:Cinzel,serif;font-weight:600;font-size:14px;letter-spacing:.55em;color:var(--plata-2);padding-left:.55em}
+.hero .save{font-family:'Great Vibes',cursive;font-size:72px;line-height:1;margin:14px 0 4px}
+.hero .date-line{display:inline-block;margin-top:18px;padding-left:.32em;font-family:Cinzel,serif;font-weight:600;font-size:22px;letter-spacing:.32em;color:#fff;
+  text-shadow:0 2px 6px rgba(15,4,30,.9),0 0 18px rgba(200,160,255,.55)!important}
+
+/* Linterna principal flotando */
+.float-lantern{position:relative;width:150px;height:200px;margin:34px auto 30px}
+.float-lantern .halo{position:absolute;left:50%;top:52%;width:320px;height:320px;margin:-160px 0 0 -160px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,200,120,.42) 0%,rgba(255,170,90,.12) 38%,transparent 68%);animation:halo 4s ease-in-out infinite}
+.float-lantern img{position:relative;width:100%;animation:bob 5s ease-in-out infinite;
+  filter:saturate(.85) drop-shadow(0 0 26px rgba(255,190,110,.85))}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-18px) rotate(2.5deg)}}
+@keyframes halo{50%{transform:scale(1.12);opacity:.75}}
+
+.hero .k2{font-family:Cinzel,serif;font-weight:600;font-size:16px;letter-spacing:.4em;color:var(--plata);padding-left:.4em}
+.hero .name{font-family:'Great Vibes',cursive;font-weight:400;font-size:86px;line-height:1.05;margin-top:4px;
+  text-shadow:0 0 30px rgba(255,255,255,.12)}
+.hero .surname{font-family:Cinzel,serif;font-weight:600;font-size:14px;letter-spacing:.35em;color:var(--plata-2);margin-top:6px}
+.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:22px;height:36px;border:1.5px solid var(--plata-3);border-radius:12px}
+.scroll::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--plata);animation:wheel 1.8s infinite}
+@keyframes wheel{to{transform:translateY(12px);opacity:0}}
+
+/* Separador */
+.sep{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto;width:80%}
+.sep::before,.sep::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--plata-2),transparent)}
+.sep img{width:40px;animation:spin 40s linear infinite}
+
+/* ===== Fecha ===== */
+.when{padding:70px 22px 40px;text-align:center}
+.card{position:relative;margin:30px auto 0;max-width:420px;padding:38px 22px 34px;border-radius:22px;
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+  border:1px solid rgba(217,219,224,.22);box-shadow:0 20px 60px rgba(10,0,25,.55),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(3px)}
+.title{font-family:Cinzel,serif;font-weight:500;font-size:22px;letter-spacing:.22em}
+.day{font-family:Cinzel,serif;font-size:14px;letter-spacing:.4em;color:var(--plata-2);margin-top:14px}
+.big-date{display:flex;align-items:center;justify-content:center;gap:16px;margin:14px 0 10px}
+.big-date .m,.big-date .y{font-family:Cinzel,serif;font-size:15px;letter-spacing:.25em;color:var(--plata);border-top:1px solid var(--plata-3);border-bottom:1px solid var(--plata-3);padding:8px 4px;min-width:84px}
+.big-date .d{font-family:Cinzel,serif;font-size:68px;font-weight:600;line-height:1}
+.place{font-style:italic;font-size:19px;color:var(--plata);margin-top:8px}
+
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px}
+.cd div{padding:14px 2px 10px;border-radius:14px;border:1px solid rgba(217,219,224,.18);background:rgba(20,8,40,.4)}
+.cd b{display:block;font-family:Cinzel,serif;font-size:28px;font-weight:600}
+.cd span{font-family:Cinzel,serif;font-weight:600;font-size:10px;letter-spacing:.2em;color:var(--plata-2)}
+
+.cal{margin-top:30px}
+.cal .mo{font-family:Cinzel,serif;font-size:13px;letter-spacing:.3em;color:var(--plata-2);margin-bottom:12px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;font-family:Cinzel,serif;font-size:14px;font-weight:500;color:var(--plata)}
+.cal-grid .h{font-size:10px;color:var(--plata-3);letter-spacing:.1em;padding-bottom:4px}
+.cal-grid span{height:32px;display:flex;align-items:center;justify-content:center}
+.cal-grid .on{position:relative;color:#111;font-weight:600}
+.cal-grid .on::before{content:"";position:absolute;width:32px;height:32px;border-radius:50%;background:var(--metal);background-size:200% 100%;
+  box-shadow:0 0 18px rgba(255,255,255,.45);z-index:-1;animation:shine 5s linear infinite}
+.cal-grid .on{z-index:0}
+
+.btn{display:inline-flex;align-items:center;gap:9px;margin-top:28px;padding:13px 26px;border-radius:40px;border:0;cursor:pointer;
+  font-family:Cinzel,serif;font-size:11.5px;letter-spacing:.22em;color:#15161a;font-weight:600;
+  background:var(--metal);background-size:220% 100%;animation:shine 6s linear infinite;box-shadow:0 8px 26px rgba(255,255,255,.12)}
+.btn svg{width:16px;height:16px;fill:none;stroke:#15161a;stroke-width:2}
+
+/* ===== Mensaje ===== */
+.msg{padding:50px 26px 40px;text-align:center}
+.msg p{font-size:22px;line-height:1.5;color:var(--plata);font-style:italic;max-width:400px;margin:22px auto 0}
+.msg .soon{font-family:Cinzel,serif;font-style:normal;font-weight:600;font-size:13px;letter-spacing:.32em;color:var(--plata-2);margin-top:26px}
+
+/* ===== Cierre ===== */
+footer{position:relative;z-index:2;text-align:center;padding:40px 22px 110px}
+footer .sun-end{display:block;margin:0 auto;width:150px;filter:drop-shadow(0 0 18px rgba(255,255,255,.22));animation:spin 70s linear infinite}
+footer .nm{display:block;width:max-content;margin:16px auto 0!important;font-family:'Great Vibes',cursive;font-size:52px}
+footer .dt{font-family:Cinzel,serif;font-weight:600;font-size:14px;letter-spacing:.35em;color:var(--plata-2);margin-top:6px}
+footer .brand{margin-top:38px;font-size:12px;letter-spacing:.15em;color:var(--plata-3);font-family:Cinzel,serif}
+
+/* Música */
+.music{position:fixed;right:16px;bottom:18px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid rgba(217,219,224,.4);
+  background:rgba(10,10,14,.7);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;cursor:pointer}
+.music svg{width:20px;height:20px}
+.music.on{display:flex}
+.music.playing{animation:ring 2s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+
+/* Aparición al bajar */
+.rv{opacity:0;transform:translateY(50px) scale(.94);filter:blur(6px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1),filter 1.1s ease}
+.rv.in{opacity:1;transform:none;filter:none}
+/* Efecto al hacer scroll (navegadores con scroll-driven animations) */
+@supports (animation-timeline: view()){
+  .rv,.rv.in{opacity:1;transform:none;filter:none;transition:none;
+    animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+  @keyframes reveal{from{opacity:0;transform:translateY(70px) scale(.92);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+  .sep.rv img{animation:spin-scroll linear both;animation-timeline:view()}
+  @keyframes spin-scroll{from{transform:rotate(-180deg) scale(.6)}to{transform:rotate(180deg) scale(1.1)}}
+  .cd div{animation:pop linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
+  .cd div:nth-child(2){animation-range:entry 20% cover 34%}
+  .cd div:nth-child(3){animation-range:entry 30% cover 38%}
+  .cd div:nth-child(4){animation-range:entry 40% cover 42%}
+  @keyframes pop{from{opacity:0;transform:translateY(30px) rotateX(70deg)}to{opacity:1;transform:none}}
+}
+.hero .px{will-change:transform,opacity}
+
+@media (max-width:360px){.hero .name{font-size:70px}.hero .save{font-size:60px}.big-date .d{font-size:56px}.cd b{font-size:23px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:0s!important;animation-iteration-count:1!important}.sky{display:none}}
+</style>
+</head>
+<body class="locked">
+
+<div class="stars" id="stars" aria-hidden="true"></div>
+
+<!-- Linternas flotando -->
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<!-- Intro: toca para abrir -->
+<div class="intro" id="intro" role="button" aria-label="Toca para abrir">
+  <div class="sun-wrap"><img class="sun" src="img/sol-plata.webp" alt=""></div>
+  <p class="k">SAVE THE DATE · MIS XV</p>
+  <h1 class="silver">Isabella</h1>
+  <span class="tap">TOCA PARA ABRIR</span>
+</div>
+<div class="launch" id="launch" aria-hidden="true"><img src="img/lint-b.webp" alt=""></div>
+
+<button class="music" id="music" aria-label="Pausar o reproducir música">
+  <svg viewBox="0 0 24 24" fill="none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#e6e7ea"/><path id="waves" d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.08" stroke="#e6e7ea" stroke-width="2"/></svg>
+</button>
+<audio id="bg" src="musica.mp3" preload="auto" loop playsinline></audio>
+
+<div class="wrap">
+  <!-- Portada -->
+  <section class="hero">
+    <p class="std px" data-v=".55">SAVE THE DATE</p>
+    <h2 class="save silver px" data-v=".45">Reserva la fecha</h2>
+    <p class="date-line px" data-v=".35">20 · 03 · 2027</p>
+
+    <div class="float-lantern px" data-v="-.35" aria-hidden="true">
+      <span class="halo"></span>
+      <img src="img/lint-b.webp" alt="">
+    </div>
+
+    <p class="k2 px" data-v=".22">MIS XV AÑOS</p>
+    <!-- CAMBIAR: nombre -->
+    <h1 class="name silver px" data-v=".15">Isabella</h1>
+    <p class="surname px" data-v=".1">RODRÍGUEZ MARTÍNEZ</p>
+    <div class="scroll" aria-hidden="true"></div>
+  </section>
+
+  <div class="sep rv" aria-hidden="true"><img src="img/sol-plata.webp" alt=""></div>
+
+  <!-- Fecha + cuenta regresiva + calendario -->
+  <section class="when">
+    <div class="card rv">
+      <h2 class="title silver">¡AGÉNDALO!</h2>
+      <!-- CAMBIAR: fecha -->
+      <p class="day">SÁBADO</p>
+      <div class="big-date">
+        <span class="m">MARZO</span>
+        <span class="d silver">20</span>
+        <span class="y">2027</span>
+      </div>
+      <p class="place">Santo Domingo, República Dominicana</p>
+
+      <div class="cd" aria-label="Cuenta regresiva">
+        <div><b class="silver" id="cdD">00</b><span>DÍAS</span></div>
+        <div><b class="silver" id="cdH">00</b><span>HORAS</span></div>
+        <div><b class="silver" id="cdM">00</b><span>MIN</span></div>
+        <div><b class="silver" id="cdS">00</b><span>SEG</span></div>
+      </div>
+
+      <div class="cal">
+        <p class="mo" id="calMo">MARZO 2027</p>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+
+      <button class="btn" id="addCal">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        AGREGAR AL CALENDARIO
+      </button>
+    </div>
+  </section>
+
+  <!-- Mensaje -->
+  <section class="msg rv">
+    <div class="sep" aria-hidden="true"><img src="img/sol-plata.webp" alt=""></div>
+    <p>Como las linternas que iluminan el cielo, quiero que seas parte de la noche en que cumplo mis quince años. Guarda esta fecha en tu corazón.</p>
+    <p class="soon">INVITACIÓN FORMAL PRÓXIMAMENTE</p>
+  </section>
+
+  <footer class="rv">
+    <img class="sun-end" src="img/sol-plata.webp" alt="" aria-hidden="true">
+    <p class="nm silver">Isabella</p>
+    <p class="dt">20 · MARZO · 2027</p>
+    <p class="brand">INVITAVALE</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  /* ====== CAMBIAR AQUÍ: datos del evento ====== */
+  var EVENTO = {
+    nombre: 'Isabella',
+    fecha: new Date(2027, 2, 20, 19, 0, 0),   // año, mes (0 = enero, 2 = marzo), día, hora 24h
+    lugar: 'Santo Domingo, República Dominicana'
+  };
+  var MESES = ['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+
+  /* Estrellas */
+  var st = document.getElementById('stars'), h = '';
+  for (var i = 0; i < 70; i++) {
+    h += '<i style="left:' + (Math.random()*100) + '%;top:' + (Math.random()*100) + '%;animation-delay:' + (Math.random()*4) + 's;' +
+         (Math.random() < .25 ? 'width:3px;height:3px;' : '') + '"></i>';
+  }
+  st.innerHTML = h;
+
+  /* Linternas que suben */
+  var imgs = ['lint-a','lint-b','lint-c','lint-d','lint-e','lint-f','lint-i'];
+  var sky = document.getElementById('sky'), s = '';
+  for (var j = 0; j < 22; j++) {
+    var far = j % 3 !== 0;
+    var w = far ? 18 + Math.random()*20 : 34 + Math.random()*26;
+    s += '<span class="' + (far ? 'far' : '') + '" style="--x:' + (Math.random()*94) + '%;--w:' + w.toFixed(0) + 'px;--d:' +
+         (far ? 26 + Math.random()*14 : 18 + Math.random()*10).toFixed(1) + 's;--dl:-' + (Math.random()*30).toFixed(1) +
+         's;--o:' + (far ? .55 : .95) + '"><img src="img/' + imgs[j % imgs.length] + '.webp" alt=""></span>';
+  }
+  sky.innerHTML = s;
+
+  /* Intro + música */
+  var intro = document.getElementById('intro'), audio = document.getElementById('bg'),
+      mbtn = document.getElementById('music'), opened = false;
+  function setMusic(on){ mbtn.classList.toggle('playing', on); document.getElementById('waves').style.opacity = on ? 1 : .25; }
+  intro.addEventListener('click', function(){
+    if (opened) return; opened = true;
+    audio.volume = .8;
+    var p = audio.play(); if (p && p.then) p.then(function(){ setMusic(true); }).catch(function(){ setMusic(false); });
+    document.getElementById('launch').classList.add('go');
+    intro.classList.add('out');
+    document.body.classList.remove('locked');
+    mbtn.classList.add('on');
+    window.scrollTo(0, 0);
+  });
+  mbtn.addEventListener('click', function(){
+    if (audio.paused) { audio.play(); setMusic(true); } else { audio.pause(); setMusic(false); }
+  });
+
+  /* Cuenta regresiva */
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function tick(){
+    var d = Math.max(0, EVENTO.fecha - new Date());
+    document.getElementById('cdD').textContent = pad(Math.floor(d / 864e5));
+    document.getElementById('cdH').textContent = pad(Math.floor(d / 36e5) % 24);
+    document.getElementById('cdM').textContent = pad(Math.floor(d / 6e4) % 60);
+    document.getElementById('cdS').textContent = pad(Math.floor(d / 1e3) % 60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* Calendario */
+  var Y = EVENTO.fecha.getFullYear(), M = EVENTO.fecha.getMonth(), D = EVENTO.fecha.getDate();
+  document.getElementById('calMo').textContent = MESES[M] + ' ' + Y;
+  var g = ['L','M','M','J','V','S','D'].map(function(x){ return '<span class="h">' + x + '</span>'; }).join('');
+  var off = (new Date(Y, M, 1).getDay() + 6) % 7, days = new Date(Y, M + 1, 0).getDate();
+  for (var k = 0; k < off; k++) g += '<span></span>';
+  for (var dd = 1; dd <= days; dd++) g += dd === D ? '<span class="on">' + dd + '</span>' : '<span>' + dd + '</span>';
+  document.getElementById('calGrid').innerHTML = g;
+
+  /* Agregar a Google Calendar */
+  document.getElementById('addCal').addEventListener('click', function(){
+    function f(x){ return x.getFullYear() + pad(x.getMonth()+1) + pad(x.getDate()) + 'T' + pad(x.getHours()) + pad(x.getMinutes()) + '00'; }
+    var fin = new Date(EVENTO.fecha.getTime() + 5 * 36e5);
+    var url = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' +
+      encodeURIComponent('XV Años de ' + EVENTO.nombre) + '&dates=' + f(EVENTO.fecha) + '/' + f(fin) +
+      '&details=' + encodeURIComponent('¡Reserva la fecha! Invitación formal próximamente.') +
+      '&location=' + encodeURIComponent(EVENTO.lugar);
+    window.open(url, '_blank');
+  });
+
+  /* Parallax de la portada: el texto se aleja y la linterna sube */
+  var px = document.querySelectorAll('.hero .px'), hero = document.querySelector('.hero'), tk = false;
+  function para(){
+    tk = false;
+    var y = window.scrollY, hh = hero.offsetHeight;
+    if (y > hh * 1.2) return;
+    var t = Math.min(1, y / hh);
+    px.forEach(function(el){
+      var v = parseFloat(el.dataset.v);
+      el.style.transform = v < 0 ? 'translateY(' + (y * v) + 'px) scale(' + (1 - t * .25) + ')' : 'translateY(' + (-y * v) + 'px)';
+      el.style.opacity = v < 0 ? 1 - t * .6 : Math.max(0, 1 - t * 1.4);
+    });
+  }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    window.addEventListener('scroll', function(){ if (!tk) { tk = true; requestAnimationFrame(para); } }, { passive: true });
+
+  /* Aparición al hacer scroll */
+  var rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .15 });
+    rv.forEach(function(el){ io.observe(el); });
+  } else rv.forEach(function(el){ el.classList.add('in'); });
+})();
+</script>
+</body>
+</html>
