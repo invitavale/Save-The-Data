@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- CAMBIAR: nombre y fecha -->
-<title>Save the Date · Mis XV Años · Isabella</title>
+<title>Save the Date · Mis XV · Amanda</title>
 <meta name="claude:search" content="Save the date digital para unos XV años con temática de linternas flotantes. Fondo negro con un sol plateado, linternas que suben por la pantalla, cuenta regresiva, calendario y botón para agendar. Invitación web tipo reserva la fecha.">
 <meta name="theme-color" content="#1a0f2c">
-<meta name="description" content="Reserva la fecha · Mis XV Años · Sábado 20 de marzo de 2027">
+<meta name="description" content="Save the Date · Mis XV · Amanda · Sábado 26 de junio de 2027 · Santiago, R.D.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://invitavale.com/Save-The-Data/">
 <meta property="og:title" content="Save the Date · Mis XV Años">
-<meta property="og:description" content="Reserva la fecha · Sábado 20 de marzo de 2027">
+<meta property="og:description" content="Amanda · Sábado 26 de junio de 2027 · Santiago, R.D.">
 <meta property="og:image" content="https://invitavale.com/Save-The-Data/img/og-portada.jpg?v=3">
 <meta property="og:image:secure_url" content="https://invitavale.com/Save-The-Data/img/og-portada.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="Linterna flotando y Save the Date">
+<meta property="og:image:alt" content="Linterna flotando y Save the Date de Amanda">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -145,10 +145,26 @@ section{position:relative;z-index:2}
   box-shadow:0 0 18px rgba(255,255,255,.45);z-index:-1;animation:shine 5s linear infinite}
 .cal-grid .on{z-index:0}
 
-.btn{display:inline-flex;align-items:center;gap:9px;margin-top:28px;padding:13px 26px;border-radius:40px;border:0;cursor:pointer;
+.btn{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;margin-top:28px;padding:13px 20px;border-radius:40px;border:0;cursor:pointer;
   font-family:Cinzel,serif;font-size:11.5px;letter-spacing:.22em;color:#15161a;font-weight:600;
   background:var(--metal);background-size:220% 100%;animation:shine 6s linear infinite;box-shadow:0 8px 26px rgba(255,255,255,.12)}
 .btn svg{width:16px;height:16px;fill:none;stroke:#15161a;stroke-width:2}
+a.btn{text-decoration:none}
+.cal-alt{margin-top:14px;font-size:16px;color:var(--plata-2)}
+.cal-alt a{color:#fff;text-underline-offset:3px}
+
+
+/* ===== Pila de recuerdos ===== */
+.story{padding:40px 22px 30px;text-align:center}
+.story .sub{font-size:19px;font-style:italic;color:var(--plata-2);max-width:380px;margin:10px auto 0}
+.stack{position:relative;width:min(76vw,320px);aspect-ratio:4/5;margin:34px auto 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stack .card-f{position:absolute;inset:0;border-radius:18px;overflow:hidden;border:4px solid #fff;box-shadow:0 18px 40px rgba(5,0,15,.6),0 0 30px rgba(200,160,255,.2);
+  transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .7s}
+.stack .card-f img{width:100%;height:100%;object-fit:cover;display:block}
+.stack .card-f.out{transform:translateX(130%) rotate(25deg)!important;opacity:0}
+.stack-hint{margin-top:44px;font-family:Cinzel,serif;font-weight:600;font-size:12px;letter-spacing:.28em;color:var(--plata)}
+.stack-hint svg{width:15px;height:15px;vertical-align:-2px;margin-right:6px;fill:none;stroke:var(--plata);stroke-width:2}
+.stack-count{font-family:Cinzel,serif;font-size:13px;letter-spacing:.2em;color:var(--plata-2);margin-top:8px}
 
 /* ===== Mensaje ===== */
 .msg{padding:50px 26px 40px;text-align:center}
@@ -203,7 +219,7 @@ footer .brand{margin-top:38px;font-size:12px;letter-spacing:.15em;color:var(--pl
 <div class="intro" id="intro" role="button" aria-label="Toca para abrir">
   <div class="sun-wrap"><img class="sun" src="img/sol-plata.webp" alt=""></div>
   <p class="k">SAVE THE DATE · MIS XV</p>
-  <h1 class="silver">Isabella</h1>
+  <h1 class="silver">Amanda</h1>
   <span class="tap">TOCA PARA ABRIR</span>
 </div>
 <div class="launch" id="launch" aria-hidden="true"><img src="img/lint-b.webp" alt=""></div>
@@ -218,17 +234,17 @@ footer .brand{margin-top:38px;font-size:12px;letter-spacing:.15em;color:var(--pl
   <section class="hero">
     <p class="std px" data-v=".55">SAVE THE DATE</p>
     <h2 class="save silver px" data-v=".45">Reserva la fecha</h2>
-    <p class="date-line px" data-v=".35">20 · 03 · 2027</p>
+    <p class="date-line px" data-v=".35">26 · 06 · 2027</p>
 
     <div class="float-lantern px" data-v="-.35" aria-hidden="true">
       <span class="halo"></span>
       <img src="img/lint-b.webp" alt="">
     </div>
 
-    <p class="k2 px" data-v=".22">MIS XV AÑOS</p>
+    <p class="k2 px" data-v=".22">MIS XV</p>
     <!-- CAMBIAR: nombre -->
-    <h1 class="name silver px" data-v=".15">Isabella</h1>
-    <p class="surname px" data-v=".1">RODRÍGUEZ MARTÍNEZ</p>
+    <h1 class="name silver px" data-v=".15">Amanda</h1>
+    <p class="surname px" data-v=".1">SANTIAGO, R.D.</p>
     <div class="scroll" aria-hidden="true"></div>
   </section>
 
@@ -241,11 +257,11 @@ footer .brand{margin-top:38px;font-size:12px;letter-spacing:.15em;color:var(--pl
       <!-- CAMBIAR: fecha -->
       <p class="day">SÁBADO</p>
       <div class="big-date">
-        <span class="m">MARZO</span>
-        <span class="d silver">20</span>
+        <span class="m">JUNIO</span>
+        <span class="d silver">26</span>
         <span class="y">2027</span>
       </div>
-      <p class="place">Santo Domingo, República Dominicana</p>
+      <p class="place">Santiago, R.D.</p>
 
       <div class="cd" aria-label="Cuenta regresiva">
         <div><b class="silver" id="cdD">00</b><span>DÍAS</span></div>
@@ -255,14 +271,27 @@ footer .brand{margin-top:38px;font-size:12px;letter-spacing:.15em;color:var(--pl
       </div>
 
       <div class="cal">
-        <p class="mo" id="calMo">MARZO 2027</p>
+        <p class="mo" id="calMo">JUNIO 2027</p>
         <div class="cal-grid" id="calGrid"></div>
       </div>
 
-      <button class="btn" id="addCal">
-        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-        AGREGAR AL CALENDARIO
-      </button>
+      <a class="btn cal-link" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>
+        RESERVAR EN MI CALENDARIO
+      </a>
+      <p class="cal-alt">o elige: <a id="gLink" href="#" target="_blank" rel="noopener">Google Calendar</a> · <a href="amanda-xv.ics">iPhone / Outlook</a></p>
+    </div>
+  </section>
+
+  <!-- Pila de recuerdos: CAMBIAR fotos en img/f01.webp ... f12.webp (de bebé a hoy) -->
+  <section class="story">
+    <div class="sep rv" aria-hidden="true"><img src="img/sol-plata.webp" alt=""></div>
+    <div class="rv">
+      <h2 class="title silver" style="margin-top:26px">MI HISTORIA</h2>
+      <p class="sub">De mi primer añito hasta hoy, cada recuerdo me trajo hasta mis XV.</p>
+      <div class="stack" id="stack" role="button" tabindex="0" aria-label="Pasar a la siguiente foto"></div>
+      <p class="stack-hint"><svg viewBox="0 0 24 24"><path d="M9 11V6a2 2 0 0 1 4 0v5M13 10a2 2 0 0 1 4 0v1a2 2 0 0 1 3 1.5V15a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2.5-4a1.8 1.8 0 0 1 3-2L9 15"/></svg>TOCA LA FOTO</p>
+      <p class="stack-count" id="stackCount"></p>
     </div>
   </section>
 
@@ -275,8 +304,8 @@ footer .brand{margin-top:38px;font-size:12px;letter-spacing:.15em;color:var(--pl
 
   <footer class="rv">
     <img class="sun-end" src="img/sol-plata.webp" alt="" aria-hidden="true">
-    <p class="nm silver">Isabella</p>
-    <p class="dt">20 · MARZO · 2027</p>
+    <p class="nm silver">Amanda</p>
+    <p class="dt">26 · JUNIO · 2027</p>
     <p class="brand">INVITAVALE</p>
   </footer>
 </div>
@@ -286,9 +315,10 @@ footer .brand{margin-top:38px;font-size:12px;letter-spacing:.15em;color:var(--pl
   'use strict';
   /* ====== CAMBIAR AQUÍ: datos del evento ====== */
   var EVENTO = {
-    nombre: 'Isabella',
-    fecha: new Date(2027, 2, 20, 19, 0, 0),   // año, mes (0 = enero, 2 = marzo), día, hora 24h
-    lugar: 'Santo Domingo, República Dominicana'
+    nombre: 'Amanda',
+    fecha: new Date(2027, 5, 26, 0, 0, 0),   // año, mes (0 = enero, 5 = junio), día
+    lugar: 'Santiago, R.D.',
+    ics: 'amanda-xv.ics'                      // archivo para iPhone / Outlook
   };
   var MESES = ['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
 
@@ -350,16 +380,19 @@ footer .brand{margin-top:38px;font-size:12px;letter-spacing:.15em;color:var(--pl
   for (var dd = 1; dd <= days; dd++) g += dd === D ? '<span class="on">' + dd + '</span>' : '<span>' + dd + '</span>';
   document.getElementById('calGrid').innerHTML = g;
 
-  /* Agregar a Google Calendar */
-  document.getElementById('addCal').addEventListener('click', function(){
-    function f(x){ return x.getFullYear() + pad(x.getMonth()+1) + pad(x.getDate()) + 'T' + pad(x.getHours()) + pad(x.getMinutes()) + '00'; }
-    var fin = new Date(EVENTO.fecha.getTime() + 5 * 36e5);
-    var url = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' +
-      encodeURIComponent('XV Años de ' + EVENTO.nombre) + '&dates=' + f(EVENTO.fecha) + '/' + f(fin) +
-      '&details=' + encodeURIComponent('¡Reserva la fecha! Invitación formal próximamente.') +
-      '&location=' + encodeURIComponent(EVENTO.lugar);
-    window.open(url, '_blank');
+  /* Botón "Reservar en mi calendario": iPhone/Mac abre el .ics (se agrega al Calendario), Android/PC abre Google Calendar */
+  function ymd(x){ return x.getFullYear() + pad(x.getMonth()+1) + pad(x.getDate()); }
+  var sig = new Date(Y, M, D + 1);
+  var gUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' +
+    encodeURIComponent('XV de ' + EVENTO.nombre + ' ✨') + '&dates=' + ymd(EVENTO.fecha) + '/' + ymd(sig) +
+    '&details=' + encodeURIComponent('¡Save the Date! Invitación formal próximamente.') +
+    '&location=' + encodeURIComponent(EVENTO.lugar);
+  var apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+  document.querySelectorAll('.cal-link').forEach(function(a){
+    a.href = apple ? EVENTO.ics : gUrl;
+    if (apple) a.removeAttribute('target');
   });
+  document.getElementById('gLink').href = gUrl;
 
   /* Parallax de la portada: el texto se aleja y la linterna sube */
   var px = document.querySelectorAll('.hero .px'), hero = document.querySelector('.hero'), tk = false;
@@ -376,6 +409,29 @@ footer .brand{margin-top:38px;font-size:12px;letter-spacing:.15em;color:var(--pl
   }
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
     window.addEventListener('scroll', function(){ if (!tk) { tk = true; requestAnimationFrame(para); } }, { passive: true });
+
+  /* Pila de recuerdos */
+  var FOTOS = []; for (var n = 1; n <= 12; n++) FOTOS.push('img/f' + (n < 10 ? '0' : '') + n + '.webp');
+  var stk = document.getElementById('stack'), sc = document.getElementById('stackCount'), topI = 0, busy = false;
+  function buildStack(){
+    var h = '';
+    FOTOS.forEach(function(f, i){
+      var k = (i - topI + FOTOS.length) % FOTOS.length;
+      if (k > 4) return;
+      var r = k === 0 ? 0 : (k % 2 ? 4 : -4) * Math.min(k, 3) / 2;
+      h += '<div class="card-f" data-k="' + k + '" style="z-index:' + (10 - k) + ';transform:rotate(' + r + 'deg) translateY(' + (Math.min(k, 3) * 6) + 'px)"><img src="' + f + '" alt=""' + (k > 1 ? ' loading="lazy"' : '') + '></div>';
+    });
+    stk.innerHTML = h;
+    sc.textContent = (topI + 1) + ' / ' + FOTOS.length;
+  }
+  function nextFoto(){
+    if (busy) return; busy = true;
+    var c = stk.querySelector('[data-k="0"]'); if (c) c.classList.add('out');
+    setTimeout(function(){ topI = (topI + 1) % FOTOS.length; buildStack(); busy = false; }, 450);
+  }
+  buildStack();
+  stk.addEventListener('click', nextFoto);
+  stk.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); nextFoto(); } });
 
   /* Aparición al hacer scroll */
   var rv = document.querySelectorAll('.rv');
